@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>BOA vs FPA: Butterfly and Flower Pollination Optimizers</title>
+<meta name="claude:search" content="Interactive report site comparing the Butterfly Optimization Algorithm and the Flower Pollination Algorithm on Sphere, Rastrigin, Rosenbrock and Ackley benchmarks. Watch both swarms search live, then explore median-error, shifted-optimum, dimension, success-rate and runtime charts. Butterfly-wing palette of orange, sage and cream on plum. Nature-inspired computing, metaheuristic comparison.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);--bg:#F1E4D2;--sf:#F8EFE3;--tx:#2B2129;--mu:#65545a;--ln:#d6bd9f;--bo:#DD8E58;--fp:#708A81;--bt:#9A4F18;--ft:#44604F;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2B2129;--sf:#372b34;--tx:#EADBC6;--mu:#b8a48e;--ln:#4b3b46;--bt:#E8A070;--ft:#9DBBB0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2B2129;--sf:#372b34;--tx:#EADBC6;--mu:#b8a48e;--ln:#4b3b46;--bt:#E8A070;--ft:#9DBBB0;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 Karla,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;gap:14px;height:56px}
+.brand{display:flex;gap:8px;align-items:center;font:700 18px Fraunces,Georgia,serif;color:var(--tx);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}nav a{padding:6px 10px;border-radius:8px;color:var(--mu);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--tx);background:var(--sf)}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--bo);outline-offset:2px}
+.ic{border:1px solid var(--ln);background:none;border-radius:8px;width:36px;height:36px}
+section{padding:52px 0 4px}h1{font-size:clamp(34px,6vw,62px);max-width:15em}h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.lead{max-width:64ch;color:var(--mu);font-size:19px}.b{color:var(--bt)}.f{color:var(--ft)}
+.stage{background:#2B2129;color:#EADBC6;border-radius:18px;padding:16px;margin-top:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+.pill{border:1px solid #5b4854;background:none;border-radius:999px;padding:6px 14px}
+.pill[aria-pressed=true],.pill[aria-selected=true]{background:#E5D1B8;color:#2B2129;border-color:#E5D1B8}
+.pill:disabled{opacity:.4;cursor:default}.go{background:#DD8E58;color:#2B2129;border:0;border-radius:999px;padding:7px 18px;font-weight:600}
+input[type=range]{accent-color:#DD8E58;vertical-align:middle}input[type=checkbox]{accent-color:#DD8E58;width:18px;height:18px;vertical-align:-3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.pair,.cols{grid-template-columns:1fr!important}}
+.pn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:15px;margin-bottom:6px}
+canvas{display:block;width:100%;border-radius:10px;background:#1f171d}.sq{aspect-ratio:1}#cc{height:210px}#bar{height:340px}
+.sb{color:#DD8E58}.sg{color:#9DBBB0}.sm{font-size:14px;color:#b8a48e;margin:12px 0 0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln)}th{color:var(--mu)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.c3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:20px}.card.bo{border-top:5px solid var(--bo)}.card.fp{border-top:5px solid var(--fp)}
+.card h3{margin-bottom:8px;font-size:23px}.card p{margin:6px 0}code{display:block;background:var(--bg);border-radius:8px;padding:8px 10px;margin:8px 0;font:14.5px ui-monospace,Menlo,monospace}
+footer{margin-top:56px;border-top:1px solid var(--ln);padding:24px 0 40px;color:var(--mu);font-size:14px}
+</style></head><body>
+<header><div class="w"><a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16C10 3 1 5 3 12c1 6 8 7 13 4zM16 16c6-13 15-11 13-4-1 6-8 7-13 4z" fill="#DD8E58"/><path d="M16 17c-7 0-11 7-7 13 3 3 7-3 7-13zM16 17c7 0 11 7 7 13-3 3-7-3-7-13z" fill="#C2956E"/><circle cx="9" cy="10" r="2" fill="#2B2129"/><circle cx="23" cy="10" r="2" fill="#2B2129"/><circle cx="11" cy="24" r="2" fill="#708A81"/><circle cx="21" cy="24" r="2" fill="#708A81"/></svg>BOA vs FPA</a>
+<nav aria-label="Sections"><a href="#sim">Simulate</a><a href="#cmp">Compare</a><a href="#alg">Algorithms</a><a href="#end">Takeaways</a><a href="#team">Team</a></nav>
+<button class="ic" id="th" aria-label="Switch between light and dark theme">◐</button></div></header>
+<main id="top" class="w">
+<section style="padding-top:40px"><h1><span class="b">Butterfly Optimization</span> versus <span class="f">Flower Pollination</span></h1>
+<p class="lead" style="margin-top:14px">A comparative analysis on benchmark optimization problems. Both algorithms get the same starting points and the same budget of 9,030 evaluations. Watch them search, then explore what 780 runs showed.</p></section>
+<section id="sim" style="padding-top:8px"><div class="stage">
+<div class="ctl" id="fns" role="group" aria-label="Benchmark function"></div>
+<div class="ctl"><label><input type="checkbox" id="sh"> Shift the optimum off-centre</label><button class="go" id="pp">Pause</button><button class="pill" id="rs">New start</button><label>Speed <input type="range" id="sp" min="1" max="40" value="10"> <span id="spv">10</span> generations/s</label></div>
+<div class="pair"><div><div class="pn"><b class="sb">Butterflies (BOA)</b><span id="rb"></span></div><canvas id="cb" class="sq" role="img" aria-label="BOA butterflies searching the selected landscape"></canvas></div>
+<div><div class="pn"><b class="sg">Flowers (FPA)</b><span id="rf"></span></div><canvas id="cf" class="sq" role="img" aria-label="FPA flowers searching the selected landscape"></canvas></div></div>
+<div class="pn" style="margin-top:14px"><b>Best error so far (log scale)</b><span id="vd" aria-live="polite"></span></div><canvas id="cc" role="img" aria-label="Live convergence curves for BOA and FPA"></canvas>
+<p class="sm">Both swarms start from identical positions. A cross marks the true optimum and a ring marks each swarm’s best point. The simulator uses 2-D slices so you can see the movement; the comparison charts below come from the report’s 10-D experiments. Try Rosenbrock, or shift the optimum on any other function.</p></div></section>
+<section id="cmp"><h2>Who finishes lower?</h2><p class="lead">Choose a view. Every chart shows the median over 30 paired runs unless it says otherwise.</p>
+<div class="stage"><div class="ctl" id="tabs" role="tablist" aria-label="Comparison view"></div>
+<div class="pn"><b id="ct"></b><span><span class="sb">■ BOA</span> <span class="sg">■ FPA</span></span></div><canvas id="bar" role="img" aria-label="Grouped bar chart comparing BOA and FPA; the table below lists the same values"></canvas></div>
+<div class="tw"><table id="tb"></table></div><p id="nt" style="max-width:70ch;color:var(--mu)"></p></section>
+<section id="alg"><h2>How each one moves</h2><p class="lead">Both use 30 candidates, 300 generations, a 0.8 chance of a global move, clipping to the bounds and greedy acceptance.</p>
+<div class="cols"><div class="card bo"><h3>Butterfly Optimization</h3><p>Butterflies follow fragrance, which grows with the objective value.</p><code>F = c · max(f(x),0)^0.1</code><code>global: y = x + (r²g − x)F</code><code>local: y = x + (r²x_j − x_k)F</code><p>c starts at 0.01 and is updated every generation.</p></div>
+<div class="card fp"><h3>Flower Pollination</h3><p>Pollen travels far with heavy-tailed steps, or locally between two flowers.</p><code>global: y = x + γL(g − x)</code><code>local: y = x + ε(x_j − x_k)</code><p>γ = 0.1, Lévy exponent β = 1.5, ε uniform on [0,1].</p></div></div>
+<div class="card" style="margin-top:16px"><h3>Why moving the optimum hurts BOA</h3><p>BOA’s global step is r²g − x, not r²(g − x). Shift every coordinate by s and an extra (r²−1)s term appears, so the method leans toward the origin. FPA only uses position differences, so it does not care where the origin is. The report calls this a plausible explanation, not a proven one. Tick “Shift the optimum” in the simulator to see it.</p></div></section>
+<section id="end"><h2>What the experiments say</h2><div class="cols c3">
+<div class="card bo"><h3>Centred functions favour BOA</h3><p>BOA has the lower median error on Sphere, Rosenbrock and Ackley. FPA wins Rastrigin, though that result is only significant at 0.05, not under the stricter 0.0125 threshold.</p></div>
+<div class="card fp"><h3>Shifting flips the result</h3><p>On all three shifted functions FPA wins. Shifted Sphere: BOA 2,842 against FPA 0.056.</p></div>
+<div class="card"><h3>No universal winner</h3><p>FPA wins at 5 dimensions and BOA at 30. Pick an optimizer by landscape, coordinate origin and budget, and validate on shifted and scaled instances first.</p></div></div>
+<p class="sm" style="color:var(--mu)">Limits: artificial landscapes, a fixed budget, and these implementations and parameters. No real-world savings are claimed.</p></section>
+<section id="team"><h2>Team</h2><div class="cols"><div class="card"><h3>Praneeth Nandan R</h3><p>1BF24AI136</p><p>BOA formulation, benchmark design, implementation and analysis.</p></div>
+<div class="card"><h3>Navami Vinod Patil</h3><p>1BF24AI116</p><p>FPA formulation, statistical analysis, visualizations and documentation.</p></div></div></section>
+</main>
+<footer><div class="w"><p>Nature Inspired Computing (24AM5PCNIC), Alternative Assessment Tool. Department of Machine Learning, B. M. S. College of Engineering, 5th semester section C. Faculty in-charge: Prof. Varsha R. 12 December 2026.</p>
+<p>References: Arora and Singh (2019), Butterfly optimization algorithm, Soft Computing 23. Yang (2012), Flower pollination algorithm for global optimization, LNCS 7445. Wilcoxon (1945). Jamil and Yang (2013). Wolpert and Macready (1997).</p></div></footer>
+<script>
+const $=s=>$$(s)[0],$$=s=>[...document.querySelectorAll(s)],D=()=>devicePixelRatio||1,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,SG='#86A89C',OR='#DD8E58',CR='#EADBC6',P2=2*Math.PI;
+$('#th').onclick=()=>{const e=document.documentElement,d=e.dataset.theme?e.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;e.dataset.theme=d?'light':'dark'};
+const FN={Sphere:{b:100,o:[0,0],f:(x,y)=>x*x+y*y},Rastrigin:{b:5.12,o:[0,0],f:(x,y)=>20+x*x-10*Math.cos(P2*x)+y*y-10*Math.cos(P2*y)},Rosenbrock:{b:30,o:[1,1],f:(x,y)=>100*(y-x*x)**2+(x-1)**2},Ackley:{b:32,o:[0,0],f:(x,y)=>-20*Math.exp(-.2*Math.sqrt((x*x+y*y)/2))-Math.exp((Math.cos(P2*x)+Math.cos(P2*y))/2)+20+Math.E}};
+const S={fn:'Ackley',sh:0,spd:10,play:!RM,seed:1,acc:0,gen:0};let A=[],O,sx,sy,ev,dirty=1;const HM=document.createElement('canvas');
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},gau=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(P2*r()),E=x=>x<1e-3||x>=1e4?x.toExponential(2):+x.toPrecision(3);
+function init(){const d=FN[S.fn],b=d.b;sx=S.sh?.15*b:0;sy=S.sh?.35*b:0;O=[d.o[0]+sx,d.o[1]+sy];ev=(x,y)=>d.f(x-sx,y-sy);
+const r=rng(S.seed*9973),X=Array.from({length:30},()=>[(r()*2-1)*b,(r()*2-1)*b]);
+A=['B','F'].map((k,n)=>{const f=X.map(p=>ev(p[0],p[1])),i=f.indexOf(Math.min(...f));return{k,r:rng(S.seed*31+n+1),X:X.map(p=>p.slice()),P:X.map(p=>p.slice()),an:X.map(()=>0),f,g:X[i].slice(),gf:f[i],c:.01,h:[f[i]],col:n?SG:OR}});
+S.gen=0;S.acc=0;$('#vd').textContent='';HM.width=HM.height=128;const c=HM.getContext('2d'),im=c.createImageData(128,128),v=[];let m=0;
+for(let j=0;j<128;j++)for(let i=0;i<128;i++){const q=Math.log10(1+ev((i+.5)/64*b-b,b-(j+.5)/64*b));v.push(q);if(q>m)m=q}
+v.forEach((q,n)=>{const t=q/m,e=(t*14)%1<.07?20:0;im.data.set([31+75*t+e,23+54*t+e,29+46*t+e,255],n*4)});c.putImageData(im,0,0);upd();dirty=1}
+function step(a){const b=FN[S.fn].b,n=30,Y=[],X=a.X,ri=(x,y)=>{let j;do j=a.r()*n|0;while(j==x||j==y);return j};a.P=X.map(p=>p.slice());
+for(let i=0;i<n;i++){const gl=a.r()<.8,j=ri(i,-1),k=ri(i,j),y=[0,0];
+if(a.k=='B'){const r=a.r(),F=a.c*Math.max(a.f[i],0)**.1;for(let d=0;d<2;d++)y[d]=X[i][d]+(gl?r*r*a.g[d]-X[i][d]:r*r*X[j][d]-X[k][d])*F}
+else if(gl)for(let d=0;d<2;d++)y[d]=X[i][d]+.1*(Math.abs(.6966*gau(a.r))/(Math.abs(gau(a.r))**.6667+1e-12))*(a.g[d]-X[i][d]);
+else{const e=a.r();for(let d=0;d<2;d++)y[d]=X[i][d]+e*(X[j][d]-X[k][d])}
+Y.push(y.map(v=>Math.max(-b,Math.min(b,v))))}
+Y.forEach((y,i)=>{const f=ev(y[0],y[1]);if(f<a.f[i]){a.X[i]=y;a.f[i]=f;if(f<a.gf){a.gf=f;a.g=y.slice()}}});
+if(a.k=='B')a.c+=.025/(a.c*300);a.h.push(a.gf)}
+function upd(){[['#rb',0],['#rf',1]].forEach(([s,n])=>$(s).textContent='Error '+E(A[n].gf)+' after '+(30*(S.gen+1)).toLocaleString('en')+' evaluations')}
+function stepAll(){S.gen++;A.forEach(step);upd();if(S.gen>=300){S.acc=1;S.play=0;$('#pp').textContent='Replay';$('#vd').textContent=(A[0].gf<A[1].gf?'BOA':'FPA')+' finished lower on this run'}}
+function glyph(c,k,x,y,r,a){c.save();c.translate(x,y);c.beginPath();if(k=='B'){c.rotate(a);c.ellipse(0,-r*.7,r,r*.5,.5,0,7);c.ellipse(0,r*.7,r,r*.5,-.5,0,7);c.fill()}
+else{for(let i=0;i<5;i++){const t=i*1.2566,px=r*.9*Math.cos(t),py=r*.9*Math.sin(t);c.moveTo(px+r*.7,py);c.arc(px,py,r*.7,0,7)}c.fill();c.fillStyle=CR;c.beginPath();c.arc(0,0,r*.45,0,7);c.fill()}c.restore()}
+function pane(a,cv,t){const c=cv.getContext('2d'),W=cv.width,b=FN[S.fn].b,m=v=>(v+b)/(2*b)*W,r=W*.017;c.drawImage(HM,0,0,W,W);
+const ox=m(O[0]),oy=W-m(O[1]),u=W/70;c.strokeStyle=CR;c.lineWidth=2;c.beginPath();c.moveTo(ox-u,oy);c.lineTo(ox+u,oy);c.moveTo(ox,oy-u);c.lineTo(ox,oy+u);c.stroke();
+a.X.forEach((p,i)=>{const q=a.P[i],dx=p[0]-q[0],dy=p[1]-q[1];if(dx||dy)a.an[i]=Math.atan2(-dy,dx);c.fillStyle=a.col;glyph(c,a.k,m(q[0]+dx*t),W-m(q[1]+dy*t),r,a.an[i])});
+c.strokeStyle=CR;c.lineWidth=1.5;c.beginPath();c.arc(m(a.g[0]),W-m(a.g[1]),r*2.4,0,7);c.stroke()}
+function conv(){const cv=$('#cc'),c=cv.getContext('2d'),W=cv.width,H=cv.height,d=D(),L=46*d,B=20*d,T=8*d,top=Math.ceil(Math.log10(Math.max(A[0].h[0],A[1].h[0],10))),lo=-12,Y=e=>T+(top-e)/(top-lo)*(H-T-B);
+c.clearRect(0,0,W,H);c.font=11*d+'px Karla,sans-serif';c.textBaseline='middle';c.textAlign='right';const st=Math.ceil((top-lo)/5);
+for(let e=lo;e<=top;e+=st){c.strokeStyle='#3d2f39';c.lineWidth=1;c.beginPath();c.moveTo(L,Y(e));c.lineTo(W-6*d,Y(e));c.stroke();c.fillStyle='#b8a48e';c.fillText('1e'+e,L-6*d,Y(e))}
+c.textAlign='left';c.fillText('0',L,H-8*d);c.textAlign='right';c.fillText('9,030 evaluations',W-6*d,H-8*d);c.lineWidth=2.5*d/1.5;c.lineJoin='round';
+A.forEach(a=>{c.strokeStyle=a.col;c.beginPath();a.h.forEach((v,i)=>{const x=L+i/300*(W-L-6*d),y=Y(Math.log10(Math.max(v,1e-12)));i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()})}
+function draw(){const t=Math.min(S.acc,1);pane(A[0],$('#cb'),t);pane(A[1],$('#cf'),t);conv()}
+let last=performance.now();(function lp(n){const dt=Math.min((n-last)/1e3,.1);last=n;
+if(A.length&&S.play&&S.gen<300){S.acc+=dt*S.spd;while(S.acc>=1&&S.gen<300){S.acc-=1;stepAll()}dirty=1}if(dirty&&A.length){draw();dirty=0}requestAnimationFrame(lp)})(last);
+$('#fns').innerHTML=Object.keys(FN).map(k=>`<button class="pill" data-f="${k}" aria-pressed="${k==S.fn}">${k}</button>`).join('');
+$$('#fns .pill').forEach(b=>b.onclick=()=>{S.fn=b.dataset.f;$$('#fns .pill').forEach(x=>x.setAttribute('aria-pressed',x==b));const r=S.fn=='Rosenbrock';$('#sh').disabled=r;if(r){$('#sh').checked=false;S.sh=0}S.play=!RM||S.play;$('#pp').textContent='Pause';S.play=1;init()});
+$('#sh').onchange=e=>{S.sh=e.target.checked?1:0;S.play=1;$('#pp').textContent='Pause';init()};
+$('#pp').onclick=()=>{if(S.gen>=300){S.seed++;init();S.play=1}else S.play=!S.play;$('#pp').textContent=S.play?'Pause':'Play'};
+$('#rs').onclick=()=>{S.seed++;S.play=1;$('#pp').textContent='Pause';init()};
+$('#sp').oninput=e=>{S.spd=+e.target.value;$('#spv').textContent=S.spd};
+const V={main:{n:'Original functions',h:'Function',t:'Median final error on the original functions, 10-D (log scale, lower is better)',log:1,l:['Sphere','Rastrigin','Rosenbrock','Ackley'],a:[1.774e-9,34.46,8.935,8.287e-7],b:[.01094,16.8,46.52,1.161],p:[1.863e-9,.04265,8.326e-7,1.863e-9],x:'Rastrigin is significant at 0.05 but not under the stricter Bonferroni threshold of 0.0125 used for the four main tests.'},
+shift:{n:'Shifted optimum',h:'Function (shifted)',t:'Median final error with the optimum moved off-centre (log scale, lower is better)',log:1,l:['Sphere','Rastrigin','Ackley'],a:[2842,51.99,10.73],b:[.05636,18.42,1.65],p:[1.863e-9,1.863e-9,1.863e-9],x:'All three shifted cases favour FPA. Performance on centred functions is not enough evidence of general superiority.'},
+scale:{n:'Dimensions',h:'Case',t:'Median final error at 5 and 30 dimensions (log scale, lower is better)',log:1,l:['Sphere 5-D','Sphere 30-D','Rastrigin 5-D','Rastrigin 30-D'],a:[7.385e-10,2.445e-9,11.46,5.049e-6],b:[4.661e-15,242,1.572,134.9],p:[3.79e-6,1.863e-9,8.326e-7,4.712e-7],x:'The budget stays at 9,030 evaluations in every dimension, so this measures performance under a constant allowance.'},
+prob:{n:'Switch probability',h:'Rastrigin, p',t:'Rastrigin median error as the global-search probability p changes (lower is better)',l:['p = 0.5','p = 0.8 (main)','p = 0.95'],a:[35.32,34.46,40.47],b:[18.24,16.8,14.83],p:[.004338,.04265,.009301],x:'Exploratory tests only. They were not used to tune the main experiment.'},
+succ:{n:'Success rate',h:'Function',t:'Runs reaching error ≤ 10⁻⁶ (%, higher is better)',hi:1,u:'%',l:['Sphere','Rastrigin','Rosenbrock','Ackley'],a:[100,3.333,0,73.33],b:[0,0,0,0],x:'When BOA succeeds it needs a median of 5,610 evaluations on Sphere, 8,610 on Rastrigin and 8,850 on Ackley. FPA never reached the target.'},
+time:{n:'Runtime',h:'Function',t:'Mean runtime per run in seconds (lower is better)',u:' s',l:['Sphere','Rastrigin','Rosenbrock','Ackley'],a:[.014,.01612,.01578,.01997],b:[.01774,.01993,.01937,.02472],x:'BOA is about 20% faster per run here. Runtimes depend on the machine and never override the statistical evidence on error.'}};
+let view='main';const fm=(x,u)=>(x===0?'0':x>=1e3?Math.round(x).toLocaleString('en'):x>=1?+x.toPrecision(4)+'':x>=.001?+x.toPrecision(3)+'':x.toExponential(2))+(u||''),fp=p=>p<.001?p.toExponential(2):p.toPrecision(3);
+$('#tabs').innerHTML=Object.keys(V).map(k=>`<button class="pill" role="tab" data-k="${k}">${V[k].n}</button>`).join('');
+function bars(k){const v=V[view],c=$('#bar').getContext('2d'),d=D(),cv=$('#bar'),W=cv.width,H=cv.height,L=54*d,R=8*d,T=18*d,B=30*d,all=[...v.a,...v.b].filter(x=>x>0);let lo=0,hi=Math.max(...all)*1.15;
+if(v.log){lo=Math.floor(Math.log10(Math.min(...all)))-1;hi=Math.ceil(Math.log10(Math.max(...all)))}const Y=x=>H-B-(v.log?(Math.log10(Math.max(x,1e-300))-lo)/(hi-lo):x/hi)*(H-B-T);
+c.clearRect(0,0,W,H);c.font=11*d+'px Karla,sans-serif';c.textBaseline='middle';c.textAlign='right';
+if(v.log)for(let e=lo;e<=hi;e++)tick(c,L,W-R,Y(10**e),'1e'+e,d);else for(let i=0;i<=4;i++)tick(c,L,W-R,Y(hi*i/4),fm(hi*i/4),d);
+const g=(W-L-R)/v.l.length,bw=Math.min(g*.34,60*d);v.l.forEach((l,i)=>{const x0=L+g*i+g/2;[[v.a[i],OR,-bw-2*d],[v.b[i],SG,2*d]].forEach(([val,col,dx])=>{const y0=H-B,y=y0-(y0-Y(val))*k;c.fillStyle=col;c.fillRect(x0+dx,y,bw,y0-y);
+if(bw>=38*d&&k==1){c.fillStyle=CR;c.textAlign='center';c.fillText(fm(val),x0+dx+bw/2,y-9*d)}});c.fillStyle=CR;c.textAlign='center';c.fillText(l,x0,H-B+16*d)})}
+function tick(c,x1,x2,y,t,d){c.strokeStyle='#3d2f39';c.lineWidth=1;c.beginPath();c.moveTo(x1,y);c.lineTo(x2,y);c.stroke();c.fillStyle='#b8a48e';c.textAlign='right';c.fillText(t,x1-6*d,y)}
+function anim(){const t0=performance.now();if(RM)return bars(1);(function f(t){const k=Math.min(1,(t-t0)/600);bars(1-(1-k)**3);if(k<1)requestAnimationFrame(f)})(t0)}
+function show(k){view=k;const v=V[k];$$('#tabs .pill').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));$('#ct').textContent=v.t;
+$('#tb').innerHTML='<tr><th>'+v.h+'</th><th class="b">BOA</th><th class="f">FPA</th>'+(v.p?'<th>Paired p</th>':'')+'<th>Better</th></tr>'+v.l.map((l,i)=>{const a=v.a[i],b=v.b[i],w=a==b?'Tie':((a<b)==!v.hi?'BOA':'FPA');return`<tr><td>${l}</td><td>${fm(a,v.u)}</td><td>${fm(b,v.u)}</td>${v.p?'<td>'+fp(v.p[i])+'</td>':''}<td><b class="${w=='BOA'?'b':w=='FPA'?'f':''}">${w}</b></td></tr>`}).join('');$('#nt').textContent=v.x;anim()}
+$$('#tabs .pill').forEach(b=>b.onclick=()=>show(b.dataset.k));
+const rz=()=>{$$('canvas').forEach(c=>{c.width=c.clientWidth*D();c.height=c.clientHeight*D()});dirty=1;bars(1)};addEventListener('resize',rz);
+init();rz();show('main');addEventListener('load',rz);if(RM)$('#pp').textContent='Play';
+</script></body></html>
